@@ -1,7 +1,7 @@
 {
   "name": "next-steps-desktop",
-  "version": "1.0.0-desktop.1",
-  "description": "Fork of next-steps with number keys that also work in the desktop app. After each turn, suggests up to three next prompts above the input. Press 1, 2 or 3 to put one in the prompt box as a draft you can edit, 0 to dismiss.",
+  "version": "1.0.0-desktop.5",
+  "description": "Fork of next-steps with number keys that also work in the desktop app. After each turn, suggests up to three next prompts in one row above the input. Press 1, 2 or 3 (number pad too) to preview one in the prompt box as a draft, another digit to swap it, 0 to dismiss.",
   "author": {
     "name": "Thariq Shihipar (original), Kaikai0522 (desktop changes)"
   },
@@ -12,7 +12,7 @@
     "minAnswerChars": {
       "type": "number",
       "title": "Shortest answer to suggest after",
-      "description": "Skip suggestions after answers shorter than this many characters.",
+      "description": "Skip suggestions after answers shorter than this many characters (a Chinese, Japanese or Korean character counts as three).",
       "required": false,
       "default": 80
     },
