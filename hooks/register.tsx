@@ -368,8 +368,7 @@ export const register: Register = (on, options) => {
   // The terminal's session survey answers to bare 1/2/3 as well, so there the
   // band waits until it is gone. The desktop app draws that survey as its own
   // card with buttons, and digits reach the band through the prompt box
-  // (prompt.edit), so the two never compete: yielding there only kept the
-  // suggestions hidden until the person closed the survey.
+  // (prompt.edit), so the two never compete there.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next): Promise<RenderElement> => {
     const below = await next(e)
     const yields = e.props.hasSurvey && e.surface !== 'desktop'
@@ -395,11 +394,13 @@ export const register: Register = (on, options) => {
               }}
             />
           ))}
+          {/* No role="dismiss": the desktop app draws that as its native close
+              control, and hides the whole row while its own next-step box is
+              open. A plain ✕ works the same everywhere. */}
           <Button
             key="dismiss"
             hotkey="0"
             plain
-            role="dismiss"
             dimColor
             label="✕"
             onPress={() => dismiss($)}
