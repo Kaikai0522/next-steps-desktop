@@ -1,6 +1,6 @@
 {
   "name": "next-steps-desktop",
-  "version": "1.0.0-desktop.5",
+  "version": "1.0.0-desktop.6",
   "description": "Fork of next-steps with number keys that also work in the desktop app. After each turn, suggests up to three next prompts in one row above the input. Press 1, 2 or 3 (number pad too) to preview one in the prompt box as a draft, another digit to swap it, 0 to dismiss.",
   "author": {
     "name": "Thariq Shihipar (original), Kaikai0522 (desktop changes)"

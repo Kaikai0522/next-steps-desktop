@@ -305,3 +305,24 @@ test("with the band hidden, the engine's guess passes untouched", async ($, on) 
   await $.prompt.suggest({ text: NATIVE, origin: { kind: 'suggestion' } } as never)
   expect(suggested).toEqual([NATIVE])
 })
+
+const SURVEY = {
+  ...BAND,
+  props: { hasSurvey: true, isCollapsed: false, isWorking: false, maxRows: 20, columns: 120 } as never,
+}
+
+test('desktop: the session survey does not hide the band', async ($, on) => {
+  engine(on)
+  await offer($)
+  const ui = await $.ui.mount({ ...SURVEY, surface: 'desktop' })
+  expect(await ui.find({ key: 's0' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('terminal: the band waits while the survey takes the digits', async ($, on) => {
+  engine(on)
+  await offer($)
+  const ui = await $.ui.mount({ ...SURVEY, surface: 'terminal' })
+  expect(await ui.find({ key: 's0' })).toBeUndefined()
+  await ui.unmount()
+})

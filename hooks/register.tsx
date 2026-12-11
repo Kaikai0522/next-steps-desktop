@@ -364,9 +364,16 @@ export const register: Register = (on, options) => {
   // One compact row: "next  1: …  2: …  3: …  0: ✕", wrapping only when the
   // labels don't fit. Nothing is drawn while the fork thinks, so the prompt
   // box doesn't jump twice. A previewed suggestion stays bright, the rest dim.
+  //
+  // The terminal's session survey answers to bare 1/2/3 as well, so there the
+  // band waits until it is gone. The desktop app draws that survey as its own
+  // card with buttons, and digits reach the band through the prompt box
+  // (prompt.edit), so the two never compete: yielding there only kept the
+  // suggestions hidden until the person closed the survey.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next): Promise<RenderElement> => {
     const below = await next(e)
-    if (e.props.hasSurvey || e.props.isWorking || view.kind !== 'offer') return below
+    const yields = e.props.hasSurvey && e.surface !== 'desktop'
+    if (yields || e.props.isWorking || view.kind !== 'offer') return below
     const { Box, Text, Button } = $.ui.resolve(e)
     const { items, picked } = view
 
